@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 560" width="920" height="560" role="img">
+<style>text{font-family:Arial,Helvetica,sans-serif}</style>
+<title>Wie ein Spitzfuß entsteht und was dagegen hilft</title>
+<desc>Animiertes Schaubild in drei Schritten, Unterschenkel und Fuß eines liegenden Menschen von der Seite. Erstens: Der Fuß steht im rechten Winkel zum Unterschenkel und wird bewegt. Zweitens: Ohne Bewegung und unter einer schweren Decke sinkt der Fuß nach unten ab, die Achillessehne an der Ferse verkürzt sich, es entsteht ein Spitzfuß. Drittens: Ein Deckenheber hält die Decke vom Fuß fern, der Fuß steht wieder im rechten Winkel und wird bewegt.</desc>
+<rect width="920" height="560" fill="#FFFFFF"/>
+
+<!-- Ueberschriften der drei Phasen -->
+<g font-size="22" font-weight="700">
+  <text x="40" y="52" fill="#15707F" opacity="1">1  So soll es sein: Fuß im rechten Winkel, Gelenk in Bewegung
+    <animate attributeName="opacity" dur="15s" repeatCount="3" fill="freeze" keyTimes="0;0.27;0.3;0.97;1" values="1;1;0;0;1"/></text>
+  <text x="40" y="52" fill="#A63A32" opacity="0">2  Keine Bewegung, schwere Decke: der Fuß sinkt ab
+    <animate attributeName="opacity" dur="15s" repeatCount="3" fill="freeze" keyTimes="0;0.28;0.31;0.64;0.67;1" values="0;0;1;1;0;0"/></text>
+  <text x="40" y="52" fill="#15707F" opacity="0">3  Vorbeugen: Füße frei, Deckenheber, wieder bewegen
+    <animate attributeName="opacity" dur="15s" repeatCount="3" fill="freeze" keyTimes="0;0.65;0.68;1" values="0;0;1;1"/></text>
+</g>
+
+<!-- Bett -->
+<rect x="40" y="372" width="840" height="58" rx="14" fill="#D6EAEE" stroke="#15707F" stroke-width="2"/>
+<rect x="40" y="430" width="840" height="14" rx="4" fill="#B9D4DA"/>
+<text x="860" y="412" text-anchor="end" font-size="13" fill="#15707F">Matratze</text>
+
+<!-- Unterschenkel (Wade liegt unten) -->
+<path d="M60,262 L400,268 Q470,270 545,284 L600,290 L606,338 L540,346 Q470,360 400,368 L60,372 Z" fill="#EFD2BD" stroke="#9E6F52" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="120" y="325" font-size="15" fill="#6B4A36">Unterschenkel</text>
+
+<!-- Achillessehne: von der Wade zur Ferse -->
+<line x1="470" y1="352" x2="606" y2="345" stroke="#15707F" stroke-width="7" stroke-linecap="round">
+  <animate attributeName="x2" dur="15s" repeatCount="3" fill="freeze" keyTimes="0;0.33;0.55;0.67;0.75;1" values="606;606;582;582;606;606"/>
+  <animate attributeName="y2" dur="15s" repeatCount="3" fill="freeze" keyTimes="0;0.33;0.55;0.67;0.75;1" values="345;345;338;338;345;345"/>
+  <animate attributeName="stroke" dur="15s" repeatCount="3" fill="freeze" keyTimes="0;0.33;0.55;0.67;0.75;1" values="#15707F;#15707F;#A63A32;#A63A32;#15707F;#15707F"/>
+</line>
+<g opacity="0">
+  <animate attributeName="opacity" dur="15s" repeatCount="3" fill="freeze" keyTimes="0;0.45;0.5;0.64;0.67;1" values="0;0;1;1;0;0"/>
+  <line x1="520" y1="400" x2="560" y2="356" stroke="#A63A32" stroke-width="1.6"/>
+  <text x="330" y="484" font-size="15" font-weight="700" fill="#A63A32">Achillessehne verkürzt, Gelenkkapsel schrumpft</text>
+  <line x1="520" y1="468" x2="520" y2="402" stroke="#A63A32" stroke-width="1.6"/>
+</g>
+<g opacity="1">
+  <animate attributeName="opacity" dur="15s" repeatCount="3" fill="freeze" keyTimes="0;0.27;0.3;0.75;0.8;1" values="1;1;0;0;1;1"/>
+  <text x="330" y="484" font-size="15" fill="#15707F">Achillessehne in normaler Länge</text>
+</g>
+
+<!-- Fuss: dreht um das Sprunggelenk (600,300) -->
+<g>
+  <animateTransform attributeName="transform" type="rotate" dur="15s" repeatCount="3" fill="freeze"
+    keyTimes="0;0.07;0.14;0.21;0.27;0.33;0.55;0.67;0.75;0.82;0.89;0.95;1"
+    values="0 600 300;-14 600 300;8 600 300;-14 600 300;0 600 300;0 600 300;52 600 300;52 600 300;0 600 300;-14 600 300;8 600 300;-6 600 300;0 600 300"/>
+  <path d="M572,296 C568,240 580,190 596,160 Q612,140 634,150 Q646,160 640,180 L632,288 Q634,334 606,342 Q578,342 572,296 Z" fill="#EFD2BD" stroke="#9E6F52" stroke-width="2.4" stroke-linejoin="round"/>
+  <circle cx="600" cy="300" r="6" fill="#14191F"/>
+  <!-- Zehen -->
+  <path d="M598,160 Q606,146 618,146" fill="none" stroke="#9E6F52" stroke-width="2"/>
+</g>
+<text x="652" y="362" font-size="13" fill="#59656F">Sprunggelenk</text>
+<line x1="650" y1="354" x2="606" y2="305" stroke="#59656F" stroke-width="1.2"/>
+
+<!-- Winkelanzeige 90 Grad -->
+<g opacity="1">
+  <animate attributeName="opacity" dur="15s" repeatCount="3" fill="freeze" keyTimes="0;0.27;0.3;0.75;0.8;1" values="1;1;0;0;1;1"/>
+  <path d="M560,300 L560,262 L598,262" fill="none" stroke="#15707F" stroke-width="2"/>
+  <text x="510" y="258" font-size="18" font-weight="700" fill="#15707F">90°</text>
+</g>
+
+<!-- Schwere Decke (Phase 2) -->
+<g opacity="0">
+  <animate attributeName="opacity" dur="15s" repeatCount="3" fill="freeze" keyTimes="0;0.28;0.33;0.64;0.68;1" values="0;0;1;1;0;0"/>
+  <path d="M60,246 L560,252 Q640,250 690,300 Q720,340 740,372 L60,372 Z" fill="#B87413" fill-opacity="0.22" stroke="#B87413" stroke-width="3"/>
+  <g fill="#B87413">
+    <path d="M700,190 l0,40 l-9,-12 M700,230 l9,-12" stroke="#B87413" stroke-width="3" fill="none"/>
+    <path d="M740,200 l0,40 l-9,-12 M740,240 l9,-12" stroke="#B87413" stroke-width="3" fill="none"/>
+  </g>
+  <text x="770" y="214" font-size="15" font-weight="700" fill="#B87413">Druck</text>
+  <text x="770" y="232" font-size="15" fill="#B87413">durch die Decke</text>
+</g>
+<g opacity="0">
+  <animate attributeName="opacity" dur="15s" repeatCount="3" fill="freeze" keyTimes="0;0.5;0.55;0.64;0.67;1" values="0;0;1;1;0;0"/>
+  <text x="745" y="320" font-size="20" font-weight="700" fill="#A63A32">Spitzfuß</text>
+</g>
+
+<!-- Deckenheber und angehobene Decke (Phase 3) -->
+<g opacity="0">
+  <animate attributeName="opacity" dur="15s" repeatCount="3" fill="freeze" keyTimes="0;0.66;0.71;1" values="0;0;1;1"/>
+  <path d="M500,372 L500,140 Q500,108 532,108 L700,108 Q732,108 732,140 L732,372" fill="none" stroke="#14191F" stroke-width="5" stroke-linecap="round"/>
+  <path d="M60,246 L470,236 Q496,100 540,98 L700,98 Q744,100 760,150 L800,372" fill="none" stroke="#B87413" stroke-width="3" stroke-dasharray="10 6"/>
+  <text x="455" y="170" text-anchor="end" font-size="15" font-weight="700" fill="#14191F">Deckenheber</text>
+  <text x="455" y="188" text-anchor="end" font-size="14" fill="#59656F">Die Decke liegt nicht</text>
+  <text x="455" y="205" text-anchor="end" font-size="14" fill="#59656F">auf den Zehen</text>
+</g>
+
+<!-- Fortschrittsleiste -->
+<g font-size="14">
+  <rect x="40" y="506" width="270" height="34" rx="17" fill="#15707F" opacity="1">
+    <animate attributeName="opacity" dur="15s" repeatCount="3" fill="freeze" keyTimes="0;0.29;0.31;1" values="1;1;0.18;0.18"/></rect>
+  <rect x="325" y="506" width="270" height="34" rx="17" fill="#A63A32" opacity="0.18">
+    <animate attributeName="opacity" dur="15s" repeatCount="3" fill="freeze" keyTimes="0;0.29;0.31;0.65;0.67;1" values="0.18;0.18;1;1;0.18;0.18"/></rect>
+  <rect x="610" y="506" width="270" height="34" rx="17" fill="#15707F" opacity="0.18">
+    <animate attributeName="opacity" dur="15s" repeatCount="3" fill="freeze" keyTimes="0;0.65;0.67;1" values="0.18;0.18;1;1"/></rect>
+  <text x="175" y="528" text-anchor="middle" font-weight="700" fill="#14191F">1 Bewegung</text>
+  <text x="460" y="528" text-anchor="middle" font-weight="700" fill="#14191F">2 Spitzfuß entsteht</text>
+  <text x="745" y="528" text-anchor="middle" font-weight="700" fill="#14191F">3 Prophylaxe</text>
+</g>
+</svg>
