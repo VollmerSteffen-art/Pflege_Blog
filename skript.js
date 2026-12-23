@@ -271,6 +271,10 @@
   });
 
   /* ---------- Lichtfäden: feine senkrechte Linien, über die langsam Licht wandert ---------- */
+  // Unterseiten und Fuß bekommen die Fäden hier, ohne JavaScript bleibt der einfache Hintergrund
+  [['.einstieg:not(.mitbild)', 'hell'], ['.fuss', 'nacht']].forEach(function (o) {
+    document.querySelectorAll(o[0]).forEach(function (e) { var l = document.createElement('canvas'); l.className = 'licht'; l.dataset.licht = o[1]; l.setAttribute('aria-hidden', 'true'); e.insertBefore(l, e.firstChild); });
+  });
   document.querySelectorAll('canvas[data-licht]').forEach(function (cv) {
     var nacht = cv.dataset.licht === 'nacht', c = cv.getContext('2d'), B, H, faeden, uhr = 0, kraft = 0, sichtbar = false, laeuft = false, vor = 0;
     var ton = nacht ? ['127,230,220', '127,230,220', '190,225,255', '255,255,255', '34,150,160'] : ['255,255,255', '255,255,255', '249,162,75', '127,230,220', '255,221,181'];
