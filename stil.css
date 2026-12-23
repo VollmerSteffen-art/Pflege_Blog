@@ -112,7 +112,7 @@ html:not(.js) .bilderband,.ruhig .bilderband{width:auto;overflow-x:auto}
 .szene{background:linear-gradient(#8FE9E0,#D9F7F1 55%,#FFE3C2);min-height:min(100svh,860px);display:flex;align-items:center;overflow:clip}
 .szene canvas{position:absolute;inset:0;width:100%;height:100%}.szene .breite{position:relative;width:100%}
 .szene h2 span{display:table;background:var(--orange);border-radius:10px;padding:.08em .3em .14em;font-size:clamp(2.4rem,5.4vw,5rem);line-height:1.1}.szene h2 span+span{margin-top:10px}
-.szene p{max-width:25em;margin:28px 0 30px clamp(0px,5vw,80px)}.szene .knopf{margin-left:clamp(0px,5vw,80px)}
+.szene p{max-width:25em;margin:28px 0 30px clamp(0px,5vw,80px)}.szene .knopf{margin-left:0}
 
 /* Blätterleiste links */
 .blaetter{position:fixed;left:16px;top:50%;translate:0 -50%;z-index:30;display:none;padding-block:8px}
@@ -121,6 +121,16 @@ html:not(.js) .bilderband,.ruhig .bilderband{width:auto;overflow-x:auto}
 .blaetter svg{width:29px;fill:#8D959D;transform:scale(.45) rotate(-12deg);transform-origin:left;transition:transform .5s cubic-bezier(.3,1.6,.5,1),fill .3s}.blaetter .gewachsen svg{transform:rotate(-12deg);fill:var(--orange)}
 .blaetter span:not(.stiel){position:absolute;left:44px;background:var(--tinte);color:#fff;font-weight:600;font-size:.95rem;padding:6px 12px;white-space:nowrap;opacity:0;pointer-events:none;transform:translateX(-8px);transition:.2s}.blaetter a:hover span,.blaetter a:focus-visible span{opacity:1;transform:none}
 @media(min-width:1000px){.startseite .blaetter{display:block}}
+
+/* Lichtfäden (skript.js), nach der Idee des Apple-Hintergrunds, in den eigenen Farben */
+.licht{position:absolute;pointer-events:none}
+.start::before,.start::after{z-index:-2}
+.start .licht{z-index:-1;inset:0 0 0 auto;left:calc(58% + 7px);width:calc(42% - 7px);height:100%;clip-path:polygon(22% 0,100% 0,100% 100%,0 100%)}
+.nachtlicht{background:linear-gradient(#06303F,#071B33 55%,#0B1F3A);color:#fff;isolation:isolate;--signal:var(--orange);overflow:clip}
+.nachtlicht .licht{z-index:-1;inset:0;width:100%;height:100%;-webkit-mask:linear-gradient(#000,#000 14%,#0005 34%,#0003);mask:linear-gradient(#000,#000 14%,#0005 34%,#0003)}
+#podcast.nachtlicht{padding-top:clamp(150px,17vw,250px)}
+.nachtlicht .umriss{color:var(--orange)}.nachtlicht .ausblick{color:var(--tinte)}.nachtlicht :focus-visible{outline-color:#fff}
+.nl-karte{background:var(--mint);border-radius:28px;padding:clamp(24px,3vw,40px);max-width:none}.nl-karte .nl-form label,.nl-karte .nl-form .nl-check{color:var(--tinte)}.nl-karte .nl-form .nl-check{font-size:.95rem}.nl-karte .nl-ok{color:var(--petrol)}.nl-karte .nl-err{color:#B3261E}
 
 /* Unterseiten */
 .einstieg .breite{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:end;min-height:460px}
@@ -141,9 +151,9 @@ form{display:grid;gap:10px;width:100%}form label{margin-top:12px}form .knopf{jus
 /* Tagesgruß auf der Startseite, Texte in gruss.js */
 .tagesgruss{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:16px;min-height:64px;padding:8px var(--rand);background:var(--pfirsich);color:var(--tinte);font-weight:600;line-height:1.35}
 .tagesgruss svg{width:46px;height:46px;flex:none;overflow:visible;animation:g-auf .9s cubic-bezier(.3,1.6,.5,1) both}.tagesgruss p{animation:g-rein .9s cubic-bezier(.2,.9,.2,1) both;text-wrap:balance}
-@keyframes g-auf{from{transform:scale(.6) rotate(-30deg)}}@keyframes g-rein{from{transform:translateX(-70px)}}
+@keyframes g-auf{from{transform:scale(.6) rotate(-30deg)}}@keyframes g-rein{from{transform:translateX(40px)}}
 .gruss-petrol{background:var(--petrol);color:#fff}.gruss-nacht{background:var(--tinte);color:#fff}.gruss-tuerkis{background:var(--tuerkis)}.gruss-orange{background:var(--orange)}.gruss-still{background:#DCEBEE}
-.gruss-flug{position:absolute;inset:0;z-index:-1}.gruss-flug i{position:absolute;top:-14px;width:calc(8px*var(--g));height:calc(8px*var(--g));opacity:0;background:#fff;border-radius:50%;animation:g-fall var(--d) linear var(--v) 5}
+.gruss-flug{position:absolute;inset:0;z-index:-1;-webkit-mask:linear-gradient(90deg,#000,#0003 14%,#0003 86%,#000);mask:linear-gradient(90deg,#000,#0003 14%,#0003 86%,#000)}.gruss-flug i{position:absolute;top:-14px;width:calc(8px*var(--g));height:calc(8px*var(--g));opacity:0;background:#fff;border-radius:50%;animation:g-fall var(--d) linear var(--v) 5}
 .flug-konfetti i{background:var(--f);border-radius:2px;width:calc(6px*var(--g));height:calc(11px*var(--g))}.flug-blatt i{background:var(--petrol);border-radius:0 100% 0 100%;width:calc(13px*var(--g));height:calc(9px*var(--g))}.flug-blatt i:nth-child(even){background:var(--glut)}.flug-blatt i:nth-child(3n){display:none}
 @keyframes g-fall{0%{opacity:0;transform:translate(0,0)}12%{opacity:.75}85%{opacity:.75}100%{opacity:0;transform:translate(34px,100px) rotate(320deg)}}.flug-blatt i{filter:opacity(.45)}
 .tagesgruss g,.tagesgruss path{transform-box:fill-box;transform-origin:center}
@@ -171,7 +181,7 @@ form{display:grid;gap:10px;width:100%}form label{margin-top:12px}form .knopf{jus
 .raeume{display:grid;gap:44px;max-width:760px;margin-inline:auto;padding-inline:var(--rand)}.raeume svg{display:block;width:100%;border-radius:var(--r);background:#CDEFF7}
 .diensttext h3{font-size:clamp(1.35rem,2.4vw,1.9rem);line-height:1.2;margin:18px 0 8px}.diensttext time{color:var(--glut);margin-right:.2em}.diensttext p{text-wrap:pretty}
 .dienstuhr,.laeuferin,.sonne{display:none}.dienstnotiz{margin-top:28px;font-size:.95rem;color:var(--grau)}
-.laeuft .dienstweg{height:calc(100svh + 6*62svh)}
+.laeuft .dienstweg{height:calc(100svh + 6*36svh)}
 .laeuft .dienstbuehne{--b:min(118vw,1000px,calc((100svh - 330px)*1.86));position:sticky;top:76px;height:calc(100svh - 76px);min-height:480px;overflow:clip;background:linear-gradient(#FFD9A8,#FFF1DF 60%)}
 .laeuft .dienstbuehne::before{content:"";position:absolute;inset:0;background:linear-gradient(#A9E8F2,#E3F8F5 60%);opacity:var(--tag,0)}
 .laeuft .raeume{position:absolute;left:0;top:64px;display:flex;gap:0;max-width:none;padding:0;margin:0;will-change:transform}.laeuft .raeume li{width:var(--b);flex:none}
@@ -233,10 +243,8 @@ mark.offen{background:#FFF1B8;color:inherit;padding:0 .25em;border-radius:4px}
 .pakete li li{display:list-item}
 
 /* Newsletter (Skripte der Webseite) */
-.nl-form{gap:0}.nl-check input{min-height:0;padding:0;accent-color:var(--petrol)}.nl-row{margin-top:6px}.nl-row input[type=email]{min-height:52px;border:2px solid var(--petrol)!important;border-radius:14px}.nl-btn{border-radius:99px;background:var(--orange);min-height:52px;padding:12px 24px}.nl-popup{border-radius:24px}.nl-pill{right:auto;left:16px;background:var(--petrol)}
-.menue-offen .nl-pill{display:none}.startseite .fuss{padding-bottom:96px}
+.nl-form{gap:0}.nl-check input{min-height:0;padding:0;accent-color:var(--petrol)}.nl-row{margin-top:6px}.nl-row input[type=email]{min-height:52px;border:2px solid var(--petrol)!important;border-radius:14px}.nl-btn{border-radius:99px;background:var(--orange);min-height:52px;padding:12px 24px}.nl-popup{border-radius:24px}
 .nl-popup h2{font-size:1.4rem;line-height:1.2}
-.nl-pill{font-size:.9rem;min-height:40px;padding:8px 16px}
 .fuss .nl-box{background:none;border:0;padding:0;margin:0 0 40px;max-width:520px}
 .fuss .nl-box summary{list-style:none;display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border:2px solid var(--petrol);border-radius:99px;font-weight:600;font-size:1rem;cursor:pointer}.fuss .nl-box summary::-webkit-details-marker{display:none}.fuss .nl-box summary:hover,.fuss .nl-box[open] summary{background:var(--tuerkis)}
 .nl-innen{padding-top:18px}.fuss .nl-text{font-size:1rem;margin:0 0 12px}.fuss .nl-ok{color:var(--petrol)}.fuss .nl-err{color:#B3261E}.klein .recht a{padding-block:3px}
@@ -248,9 +256,8 @@ mark.offen{background:#FFF1B8;color:inherit;padding:0 .25em;border-radius:4px}
 .klein{margin-top:52px;font-size:.95rem;color:var(--grau);display:flex;flex-wrap:wrap;gap:10px 32px}.klein a{display:inline-block;margin-right:18px}
 
 /* Nach oben */
-.hoch{position:fixed;right:4px;top:50%;z-index:40;border:0;background:none;padding:0;cursor:pointer;width:74px;font:600 .82rem/1.2 "Plus Jakarta Sans",sans-serif;color:#fff;opacity:0;visibility:hidden;transform:translate(120%,-50%);transition:transform .5s cubic-bezier(.2,1.3,.4,1),opacity .3s,visibility .3s}
-.hoch.an{opacity:1;visibility:visible;transform:translate(0,-50%)}.klecks{width:68px;margin-inline:auto;display:block;overflow:visible;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}.hoch:hover .klecks{transform:rotate(-8deg) scale(1.1)}
-.hoch span{display:block;width:max-content;margin:2px auto 0;background:var(--tinte);border-radius:8px;padding:3px 5px;white-space:nowrap}
+.hoch{position:fixed;right:18px;bottom:18px;z-index:40;width:48px;height:48px;display:grid;place-items:center;border:2px solid #fff;border-radius:50%;background:var(--petrol);color:#fff;padding:0;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(16px);transition:transform .3s,opacity .3s,visibility .3s,background .2s}
+.hoch.an{opacity:1;visibility:visible;transform:none}.hoch:hover{background:var(--glut)}.hoch svg{width:22px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
 .flecken{position:fixed;inset:0;width:100%;height:100%;z-index:90;pointer-events:none}
 
 @media(max-width:999px){
@@ -266,14 +273,15 @@ mark.offen{background:#FFF1B8;color:inherit;padding:0 .25em;border-radius:4px}
 .start::before,.einstieg::before,.start::after,.einstieg::after{inset:auto 0 0;height:min(84vw,460px);clip-path:polygon(0 20%,100% 0,100% 100%,0 100%);background:linear-gradient(90deg,#2DD4C8,var(--orange))}.start::after,.einstieg::after{left:0;bottom:-6px;background:var(--apricot)}
 .ablauf{grid-template-columns:1fr 1fr}.spalten{grid-template-columns:1fr 1fr}
 }
-@media(max-width:999px){.szene{align-items:flex-start;padding-bottom:min(92vw,560px)}.szene p{max-width:32em}.band h2 span+span{margin-left:auto}}
+@media(max-width:999px){.start .licht{inset:auto 0 0;left:0;width:100%;height:min(84vw,460px);clip-path:polygon(0 20%,100% 0,100% 100%,0 100%)}.szene{align-items:flex-start;padding-bottom:min(92vw,560px)}.szene p{max-width:32em}.band h2 span+span{margin-left:auto}}
 @media(min-width:1000px) and (max-height:760px){.start .breite{min-height:calc(100svh - 140px)}.start h1{font-size:min(5.9vw,8.6svh)}.start .wort{padding-block:18px 22px}.start .wort>*+*{margin-top:min(20px,2.6svh)}.handknopf canvas{height:calc(100svh - 148px)}}
 @media(max-width:640px){
 .pakete li{grid-template-columns:1fr}.pakete img{max-width:220px}
 body{font-size:17px}.schnitt{grid-template-columns:1fr}.links{margin:0 0 -40px;clip-path:polygon(0 0,100% 0,100% 88%,0 100%);padding-bottom:100px!important}.schnitt .rechts{padding-left:var(--rand)}
 .weitere a{grid-template-columns:104px 1fr;gap:16px}.weitere img{width:104px}
 .folgen li{grid-template-columns:72px 1fr;gap:6px 18px}.folgen .wege{grid-column:2}
-.hoch{width:78px;right:4px;top:auto;bottom:18px;transform:translate(120%,0)}.hoch.an{transform:none}.klecks{width:62px}.hoch span{font-size:.8rem}
+.hoch{right:12px;bottom:12px;width:44px;height:44px}
+section{padding-block:60px}.weitere li:nth-child(4){display:none}.laeuft .dienstweg{height:calc(100svh + 6*30svh)}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}@view-transition{navigation:none}}
 @media(max-width:370px){.marke{font-size:1.05rem;gap:8px}.marke img{width:34px;height:34px}.kopf .breite{gap:10px}.menueknopf{padding:8px 12px;gap:8px}}

@@ -1,4 +1,4 @@
-// Newsletter-Anmeldung: kleiner Knopf im Footer auf jeder Seite, auf der Startseite zusätzlich ein kleiner Knopf unten links.
+// Newsletter-Anmeldung: kleiner Knopf im Footer auf jeder Seite, auf der Startseite zusätzlich ein fester Abschnitt.
 // Nichts öffnet sich von selbst, das Formular erscheint erst nach einem Klick.
 // Es wird nichts im Browser gespeichert (kein Cookie, kein localStorage).
 (function () {
@@ -76,29 +76,4 @@
   // 1b. Mailfeld mitten auf der Startseite (Abschnitt "Der Newsletter")
   var inl = document.getElementById('nl-inline');
   if (inl) { inl.innerHTML = formular('nl-inline'); verdrahten(inl.querySelector('form')); }
-
-  // 2. Kleiner Knopf auf der Startseite, öffnet das Fenster nur auf Klick
-  var p = location.pathname;
-  var start = p === '/' || /\/index\.html$/.test(p) || /\/$/.test(p);
-  if (!start) return;
-
-  var pill = document.createElement('button');
-  pill.type = 'button'; pill.className = 'nl-pill';
-  pill.textContent = 'Newsletter';
-  pill.setAttribute('aria-label', 'Newsletter anmelden');
-  document.body.appendChild(pill);
-
-  var dlg = document.createElement('div');
-  dlg.className = 'nl-popup'; dlg.hidden = true;
-  dlg.setAttribute('role', 'dialog'); dlg.setAttribute('aria-modal', 'false'); dlg.setAttribute('aria-labelledby', 'nl-titel-popup');
-  dlg.innerHTML = '<button type="button" class="nl-close" aria-label="Schließen">&times;</button>' +
-    '<h2 id="nl-titel-popup">Newsletter, kostenlos und wöchentlich</h2>' + text() + formular('nl-popup');
-  document.body.appendChild(dlg);
-  verdrahten(dlg.querySelector('form'));
-
-  function auf() { dlg.hidden = false; pill.hidden = true; dlg.querySelector('input[type=email]').focus({ preventScroll: true }); }
-  function zu() { dlg.hidden = true; pill.hidden = false; pill.focus({ preventScroll: true }); }
-  dlg.querySelector('.nl-close').addEventListener('click', zu);
-  pill.addEventListener('click', auf);
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !dlg.hidden) zu(); });
 })();

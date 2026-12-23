@@ -270,6 +270,42 @@
     addEventListener('scroll', los, { passive: true }); addEventListener('resize', function () { groesse(); bild(); });
   });
 
+  /* ---------- Lichtfäden: feine senkrechte Linien, über die langsam Licht wandert ---------- */
+  document.querySelectorAll('canvas[data-licht]').forEach(function (cv) {
+    var nacht = cv.dataset.licht === 'nacht', c = cv.getContext('2d'), B, H, faeden, uhr = 0, kraft = 0, sichtbar = false, laeuft = false, vor = 0;
+    var ton = nacht ? ['127,230,220', '127,230,220', '190,225,255', '255,255,255', '34,150,160'] : ['255,255,255', '255,255,255', '249,162,75', '127,230,220', '255,221,181'];
+    function groesse() {
+      var r = Math.min(2, devicePixelRatio || 1), z = zufall(nacht ? 21 : 8), x = 0; B = cv.clientWidth; H = cv.clientHeight; cv.width = B * r; cv.height = H * r; c.setTransform(r, 0, 0, r, 0, 0); faeden = [];
+      while (x < B) {
+        var w = [0.6, 0.8, 1, 1.2, 1.6, 2.4][z() * 6 | 0];
+        faeden.push({ x: x, w: w, k: Math.pow(z(), 1.7), f: ton[z() * ton.length | 0], l: 0.45 + z() * 0.5, s: z() * 6.28, v: 0.25 + z() * 0.5, warm: z() < 0.045, o: z() });
+        x += w + (nacht ? 0.2 : 1.2) + z() * (nacht ? 1.3 : 2.6);
+      }
+    }
+    function bild() {
+      c.clearRect(0, 0, B, H);
+      // weicher Schein hinter den Fäden
+      for (var i = 0; i < 6; i++) { var mx = B * (0.08 + i * 0.17 + 0.03 * Math.sin(uhr * 0.2 + i * 2)), br = 70 + 45 * (i % 3), sch = c.createRadialGradient(0, 0, 0, 0, 0, 1); sch.addColorStop(0, 'rgba(' + ton[i % ton.length] + ',' + (nacht ? 0.3 : 0.4) + ')'); sch.addColorStop(1, 'rgba(' + ton[i % ton.length] + ',0)'); c.save(); c.translate(mx, 0); c.scale(br, H * 0.55); c.fillStyle = sch; c.fillRect(-1, 0, 2, 1); c.restore(); }
+      faeden.forEach(function (q) {
+        // große Falten im Vorhang, dazu atmet jeder Faden für sich
+        var falte = 0.5 + 0.5 * Math.sin(q.x / 92 + uhr * 0.35 + Math.sin(q.x / 230) * 2), an = (0.18 + 0.82 * falte) * (0.35 + 0.65 * q.k) * (0.8 + 0.2 * Math.sin(uhr * q.v + q.s)) * (nacht ? 0.95 : 0.9), lang = Math.min(0.98, q.l * (0.75 + 0.35 * falte));
+        var g = c.createLinearGradient(0, 0, 0, H);
+        g.addColorStop(0, 'rgba(' + q.f + ',' + an.toFixed(3) + ')'); g.addColorStop(lang * 0.45, 'rgba(' + q.f + ',' + (an * 0.5).toFixed(3) + ')'); g.addColorStop(lang, 'rgba(' + q.f + ',0)');
+        c.fillStyle = g; c.fillRect(q.x, 0, q.w, H);
+        if (q.warm) { // einzelne warme Lichtpunkte gleiten langsam nach unten
+          var m = ((q.o + uhr * 0.02) % 1.4 - 0.2) * H, h = H * 0.17, e = c.createLinearGradient(0, m - h, 0, m + h);
+          e.addColorStop(0, 'rgba(249,162,75,0)'); e.addColorStop(0.5, nacht ? 'rgba(255,190,110,.95)' : 'rgba(201,95,8,.5)'); e.addColorStop(1, 'rgba(249,162,75,0)'); c.fillStyle = e; c.fillRect(q.x, m - h, 2, h * 2);
+        }
+      });
+    }
+    // bewegt sich nur, solange es zu sehen ist, und kommt nach dem letzten Scrollen zur Ruhe
+    function takt(ms) { if (ms - vor > 30) { var dt = Math.min(0.06, (ms - vor) / 1000); vor = ms; uhr += dt * Math.min(1, kraft * 3); kraft = Math.max(0, kraft - dt / 15); bild(); } if (sichtbar && kraft > 0) requestAnimationFrame(takt); else laeuft = false; }
+    function los() { if (ruhig || !sichtbar) return; kraft = 1; if (!laeuft) { laeuft = true; vor = performance.now(); requestAnimationFrame(takt); } }
+    groesse(); bild();
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { sichtbar = e[0].isIntersecting; los(); }).observe(cv);
+    addEventListener('scroll', los, { passive: true }); addEventListener('resize', function () { if (cv.clientWidth !== B || Math.abs(cv.clientHeight - H) > 90) { groesse(); bild(); } });
+  });
+
   /* ---------- Hereinrollen von den Seiten, gekoppelt ans Scrollen ---------- */
   if (!ruhig) (function () {
     var teile = [];
