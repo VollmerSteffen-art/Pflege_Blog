@@ -26,7 +26,6 @@
       var a = aufgabe(t), feld = z('.quizwahl'); feld.textContent = ''; z('.quizantwort').textContent = '';
       z('.quiztag').textContent = d.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
       z('.quizfrage').textContent = a.teil ? 'Wofür steht der Wortteil „' + a.begriff + '“?' : 'Was bedeutet „' + a.begriff + '“?';
-      z('.quizseite').textContent = ', S. ' + a.seite;
       a.wahl.forEach(function (w) {
         var b = document.createElement('button'); b.type = 'button'; b.textContent = w; feld.appendChild(b);
         b.addEventListener('click', function () {
