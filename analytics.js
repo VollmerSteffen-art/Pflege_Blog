@@ -30,7 +30,7 @@
     document.body.appendChild(b);
   }
   function link() {
-    var f = document.querySelector("footer p");
+    var f = document.querySelector("footer .recht") || document.querySelector("footer p");
     if (!f) return;
     var a = document.createElement("a");
     a.href = "#"; a.textContent = "Cookie Einstellungen";
