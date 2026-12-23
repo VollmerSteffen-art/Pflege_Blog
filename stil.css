@@ -154,6 +154,52 @@ form{display:grid;gap:10px;width:100%}form label{margin-top:12px}form .knopf{jus
 .g-dampf{animation:g-dampf 1.8s ease-in-out var(--v,0s) 8 alternate}@keyframes g-dampf{from{transform:translateY(4px);opacity:.35}to{transform:translateY(-3px);opacity:1}}
 @media(max-width:640px){.tagesgruss{justify-content:flex-start;gap:14px;font-size:1rem;padding-block:10px}.tagesgruss svg{width:40px;height:40px}}
 
+@media(min-width:1000px) and (max-width:1239px){.kopf nav a,.gruppe summary{padding-inline:8px;font-size:.96rem;background-position:8px calc(100% - 7px)}.kopf nav>ul>li>a:hover,.kopf nav a[aria-current],.gruppe summary:hover,.gruppe.drin summary{background-size:calc(100% - 16px) 3px}.gruppe summary{padding-right:26px}.gruppe summary::after{right:9px}.kopf .suchlink{font-size:0;gap:0;padding:11px;margin-left:6px}}
+
+/* Tagesquiz */
+.quiz{background:var(--apricot)}.quiz .umriss{color:var(--glut)}
+.quizraster{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(32px,6vw,90px);align-items:center}.quizraster h2{margin-bottom:20px}
+.quizkarte{background:#fff;border-radius:28px;padding:clamp(24px,3vw,40px)}.quiztag{font-weight:600;color:var(--petrol)}.quizfrage{font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.2;margin:6px 0 22px}
+.quizwahl{display:grid;grid-template-columns:1fr 1fr;gap:12px}.quizwahl button{font:600 1.05rem/1.3 "Plus Jakarta Sans",sans-serif;text-align:left;padding:14px 18px;min-height:62px;border:2px solid var(--petrol);border-radius:16px;background:#fff;color:var(--tinte);cursor:pointer;transition:background .2s,transform .2s;overflow-wrap:anywhere;hyphens:auto}
+.quizwahl button:hover{background:var(--mint);transform:translateY(-2px)}.quizwahl.fertig button{cursor:default;transform:none}.quizwahl.fertig button:not([class]){background:#fff;border-color:var(--linie);color:var(--grau)}
+.quizwahl .richtig,.quizwahl .richtig:hover{background:var(--tuerkis)}.quizwahl .richtig::before{content:"✓ "}.quizwahl .daneben,.quizwahl .daneben:hover{background:var(--pfirsich);border-color:var(--glut)}
+.quizantwort{min-height:3.2em;margin-top:18px;font-weight:600}.quizquelle{font-size:.92rem;line-height:1.5;color:var(--grau);margin-top:14px;padding-top:14px;border-top:2px solid var(--linie)}
+
+/* Gezeichneter Frühdienst */
+.dienst{padding-bottom:clamp(40px,5vw,72px);background:#fff}.lager{position:absolute}
+.dienstkopf{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 60px;align-items:end;margin-bottom:clamp(28px,4vw,52px)}.dienstkopf .textlink{display:inline-block}
+.raeume{display:grid;gap:44px;max-width:760px;margin-inline:auto;padding-inline:var(--rand)}.raeume svg{display:block;width:100%;border-radius:var(--r);background:#CDEFF7}
+.diensttext h3{font-size:clamp(1.35rem,2.4vw,1.9rem);line-height:1.2;margin:18px 0 8px}.diensttext time{color:var(--glut);margin-right:.2em}.diensttext p{text-wrap:pretty}
+.dienstuhr,.laeuferin,.sonne{display:none}.dienstnotiz{margin-top:28px;font-size:.95rem;color:var(--grau)}
+.laeuft .dienstweg{height:calc(100svh + 6*62svh)}
+.laeuft .dienstbuehne{--b:min(118vw,1000px,calc((100svh - 330px)*1.86));position:sticky;top:76px;height:calc(100svh - 76px);min-height:480px;overflow:clip;background:linear-gradient(#FFD9A8,#FFF1DF 60%)}
+.laeuft .dienstbuehne::before{content:"";position:absolute;inset:0;background:linear-gradient(#A9E8F2,#E3F8F5 60%);opacity:var(--tag,0)}
+.laeuft .raeume{position:absolute;left:0;top:64px;display:flex;gap:0;max-width:none;padding:0;margin:0;will-change:transform}.laeuft .raeume li{width:var(--b);flex:none}
+.laeuft .raeume::after{content:"";position:absolute;z-index:-1;left:-200vw;right:-200vw;top:calc(var(--b)*.5375 - 1px);height:100vh;background:#fff}
+.laeuft .raeume svg{overflow:visible;background:none;border-radius:0}.laeuft .fest{display:none}
+.laeuft .diensttext{width:min(86vw,680px);margin:0 auto;text-align:center;opacity:0;transform:translateY(14px);transition:opacity .3s,transform .3s}.laeuft .da .diensttext{opacity:1;transform:none}.laeuft li:not(.da) .diensttext{pointer-events:none}.laeuft .diensttext h3{margin-top:22px}
+.laeuft .laeuferin{display:block;position:absolute;top:64px;left:50%;width:var(--b);margin-left:calc(var(--b)/-2);overflow:visible;pointer-events:none;transform:translateY(var(--hub,0))}
+.laeuft .sonne{display:block;position:absolute;left:0;top:0;width:92px;height:92px;border-radius:50%;background:#FFC46B;box-shadow:0 0 0 14px #FFC46B55}
+.laeuft .dienstuhr{display:flex;align-items:center;gap:10px;position:absolute;z-index:2;left:50%;top:14px;transform:translateX(-50%);background:var(--tinte);color:#fff;font-weight:800;font-size:1.15rem;font-variant-numeric:tabular-nums;border-radius:99px;padding:6px 18px 6px 8px}.dienstuhr svg{width:32px;fill:#fff;stroke:var(--tinte);stroke-width:3;stroke-linecap:round}
+@media(max-height:560px){.laeuft .dienstbuehne{--b:min(100vw,620px)}}
+
+/* Zeitleiste */
+.weg{position:relative;max-width:1080px;margin:clamp(40px,6vw,80px) auto 0}.stamm{position:absolute;left:50%;top:0;bottom:0;width:8px;margin-left:-4px;border-radius:9px;background:#BFE6E1}.stamm b{position:absolute;inset:0;border-radius:9px;background:var(--petrol);transform-origin:top}
+.weg li{position:relative;width:50%;padding:0 74px 44px 0;text-align:right}.weg li:nth-child(even){margin-left:50%;padding:0 0 44px 74px;text-align:left}
+.weg li>svg{position:absolute;top:8px;right:0;width:58px;fill:var(--orange);stroke:var(--petrol);stroke-width:0;transform-origin:100% 50%;transition:transform .7s cubic-bezier(.3,1.6,.5,1) .15s}.weg li>svg path+path{stroke-width:2.5}
+.weg li:nth-child(even)>svg{right:auto;left:0;fill:#22A79B;transform-origin:0 50%}.weg li>div{transition:transform .8s cubic-bezier(.2,.9,.2,1)}
+.js .weg li:not(.da)>svg{transform:scale(0) rotate(40deg)}.js .weg li:not(.da)>div{transform:translateX(-60px)}.js .weg li:nth-child(even):not(.da)>div{transform:translateX(60px)}
+.wegzeit{font-weight:800;color:var(--glut);font-size:1.1rem}.wegzeit span{font-weight:600;font-size:.88rem;color:var(--petrol);border:2px dashed var(--petrol);border-radius:99px;padding:1px 10px;margin-left:8px;white-space:nowrap}.weg h3{font-size:clamp(1.3rem,2.2vw,1.7rem);margin:4px 0 6px}.weg .kommt>svg{fill:#fff!important;stroke-width:3;stroke-dasharray:5 4}
+
+/* Lernplattform */
+.entwurf{width:100%;overflow:visible}.entwurf text{font:800 22px "Plus Jakarta Sans",sans-serif;fill:var(--tinte)}.kachel{transform-box:fill-box;transform-origin:center;transition:transform .7s cubic-bezier(.3,1.5,.5,1)}.kachel:nth-of-type(2){transition-delay:.18s}.kachel:nth-of-type(3){transition-delay:.36s}.kachel:nth-of-type(4){transition-delay:.54s}
+.js .entwurf:not(.da) .kachel{transform:scale(0)}.stift{transform-box:fill-box;transition:transform 1.1s cubic-bezier(.3,.9,.3,1)}.js .entwurf:not(.da) .stift{transform:translate(-300px,-120px)}
+.zwei h2:has(+.gross){margin-bottom:22px}#lernplattform h2{font-size:clamp(2.2rem,4.6vw,4rem);margin-bottom:22px}.zwei .gross+p{margin-top:-10px}
+.vorhaben{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 60px;margin-top:clamp(28px,4vw,52px)}.vorhaben li{border-top:4px solid var(--tuerkis);padding:20px 0 28px;transition:transform .8s cubic-bezier(.2,.9,.2,1)}.vorhaben li:nth-child(even){border-color:var(--orange)}.vorhaben h3{font-size:1.5rem;margin-bottom:6px}.js .vorhaben li:not(.da){transform:translateX(-50px)}.js .vorhaben li:nth-child(even):not(.da){transform:translateX(50px)}
+@media(max-width:999px){.quizraster,.dienstkopf{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.quizwahl{gap:10px}.quizwahl button{padding:12px 14px;font-size:1rem}.vorhaben{grid-template-columns:1fr}
+.stamm{left:4px;margin:0}.weg li,.weg li:nth-child(even){width:auto;margin:0;padding:0 0 34px 64px;text-align:left}.weg li>svg,.weg li:nth-child(even)>svg{left:8px;right:auto;width:44px;transform-origin:0 50%}.js .weg li:not(.da)>div{transform:translateX(50px)}}
+
 /* Beiträge und rechtliche Seiten */
 .lang h1{font-size:clamp(2rem,4vw,3.7rem);line-height:1.08;margin-bottom:20px}.lang .breite{min-height:400px}.lang canvas{height:380px}.lang .rubrik{margin-bottom:14px}.lang .rubrik a{text-underline-offset:4px}.lang .reihe{margin-top:28px}
 .artikel{max-width:calc(740px + 2*var(--rand));font-size:1.1rem;line-height:1.7}.artikelteil{padding-block:clamp(44px,6vw,80px)}
