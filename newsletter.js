@@ -13,14 +13,14 @@
         '</div>' +
         '<input type="checkbox" name="botcheck" class="nl-bot" tabindex="-1" autocomplete="off" aria-hidden="true">' +
         '<label class="nl-check"><input type="checkbox" name="einwilligung" required> <span>' +
-          'Ich möchte den wöchentlichen Newsletter per Mail bekommen, auch mit der kostenlosen Vorstellung von Firmen und Einrichtungen am Ende. Die Hinweise in der <a href="datenschutz.html#newsletter">Datenschutzerklärung</a> habe ich gelesen.</span></label>' +
+          'Ich möchte den wöchentlichen Newsletter per Mail bekommen. Die Hinweise in der <a href="datenschutz.html#newsletter">Datenschutzerklärung</a> habe ich gelesen.</span></label>' +
         '<p class="nl-msg" role="status" aria-live="polite" hidden></p>' +
       '</form>';
   }
 
   function text() {
     return '<p class="nl-text">Einmal pro Woche eine Mail mit dem Neuesten aus dem Pflegelaborblog. ' +
-           'Kostenlos. Ganz unten stellen sich manchmal Firmen und Einrichtungen aus der Pflege vor. Dafür fließt kein Geld, und sie sehen weder deine Adresse noch irgendwelche Daten von dir. ' +
+           'Kostenlos. ' +
            'Deine Mailadresse gebe ich an niemanden weiter und nutze sie für nichts anderes als den Newsletter. ' +
            'Abmelden kannst du dich jederzeit mit einem Klick in jeder Mail.</p>';
   }
@@ -44,7 +44,7 @@
           subject: 'Newsletter Anmeldung',
           from_name: 'Pflegelaborblog Anmeldung',
           email: mail,
-          message: 'Neue Newsletter-Anmeldung: ' + mail + '. Einwilligung per Haken auf der Seite ' + location.pathname + ' am ' + new Date().toLocaleString('de-DE') + '. Einwilligungstext Stand 27.10.2026, mit Hinweis auf die Vorstellung von Firmen und Einrichtungen am Ende. Nächster Schritt: Bestätigungsmail (Double-Opt-In).'
+          message: 'Neue Newsletter-Anmeldung: ' + mail + '. Einwilligung per Haken auf der Seite ' + location.pathname + ' am ' + new Date().toLocaleString('de-DE') + '. Einwilligungstext Stand 23.12.2026. Nächster Schritt: Bestätigungsmail (Double-Opt-In).'
         })
       }).then(function (r) { return r.json(); }).then(function (j) {
         if (j && j.success) {
