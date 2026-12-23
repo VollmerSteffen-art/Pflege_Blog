@@ -282,7 +282,7 @@
     rein('#downloads .zwei > div', -1, 0.26); rein('#ueber-mich .riss', -1, 0.36, -9); rein('#ueber-mich .zwei > div:last-child', 1, 0.24);
     rein('.links > div', -1, 0.22); rein('.schnitt .du', 1, 0.4, 24); rein('.szene h2 span', -1, 0.6);
     rein('.folgen li', 0, 0.12); rein('.pakete li > img', -1, 0.24, -14); rein('.pakete li > div', 1, 0.16);
-    rein('.ablauf li', 1, 0.2); rein('.regeln li', 0, 0.1); rein('.schmal > h2, .mitte > h2', -1, 0.24);
+    rein('.ablauf li', 1, 0.2); rein('.regeln li', 0, 0.1); rein('.schmal > h2, .mitte > h2, .weiterlesen h2', -1, 0.24); rein('.weiterlesen .karte', 1, 0.2); rein('.artikel figure, .artikel .callout, .artikel .erklaert', 0, 0.07);
     function lage(e) { var y = 0; while (e) { y += e.offsetTop; e = e.offsetParent; } return y; }
     function messen() { var ende = document.documentElement.scrollHeight - innerHeight; teile.forEach(function (t) { t.y = lage(t.e); var a = t.y - innerHeight * (1 - t.v), b = a + innerHeight * 0.42; if (b > ende) { a -= b - ende; b = ende; } t.a = a; t.b = b; }); rollen(); }
     function rollen() {
