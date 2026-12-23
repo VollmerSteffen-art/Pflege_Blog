@@ -190,9 +190,10 @@ mark.offen{background:#FFF1B8;color:inherit;padding:0 .25em;border-radius:4px}
 .nl-form{gap:0}.nl-check input{min-height:0;padding:0;accent-color:var(--petrol)}.nl-row{margin-top:6px}.nl-row input[type=email]{min-height:52px;border:2px solid var(--petrol)!important;border-radius:14px}.nl-btn{border-radius:99px;background:var(--orange);min-height:52px;padding:12px 24px}.nl-popup{border-radius:24px}.nl-pill{right:auto;left:16px;background:var(--petrol)}
 .menue-offen .nl-pill{display:none}.startseite .fuss{padding-bottom:96px}
 .nl-popup h2{font-size:1.4rem;line-height:1.2}
-.fuss .nl-box{background:none;border:0;padding:0;margin:0 0 clamp(48px,6vw,80px);max-width:none;display:grid;grid-template-columns:1fr 1fr;gap:18px clamp(32px,6vw,90px);align-items:start}
-.fuss .nl-box h2{color:inherit;font-size:clamp(2rem,4.2vw,3.4rem);margin:0;grid-row:span 2}.fuss .nl-text{font-size:1rem;margin:0}.fuss .nl-ok{color:var(--petrol)}.fuss .nl-err{color:#B3261E}.klein .recht a{padding-block:3px}
-@media(max-width:999px){.fuss .nl-box{grid-template-columns:minmax(0,1fr)}}
+.nl-pill{font-size:.9rem;min-height:40px;padding:8px 16px}
+.fuss .nl-box{background:none;border:0;padding:0;margin:0 0 40px;max-width:520px}
+.fuss .nl-box summary{list-style:none;display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border:2px solid var(--petrol);border-radius:99px;font-weight:600;font-size:1rem;cursor:pointer}.fuss .nl-box summary::-webkit-details-marker{display:none}.fuss .nl-box summary:hover,.fuss .nl-box[open] summary{background:var(--tuerkis)}
+.nl-innen{padding-top:18px}.fuss .nl-text{font-size:1rem;margin:0 0 12px}.fuss .nl-ok{color:var(--petrol)}.fuss .nl-err{color:#B3261E}.klein .recht a{padding-block:3px}
 
 /* Fuß */
 .fuss{background:var(--apricot);padding-block:clamp(64px,8vw,110px) 36px}

@@ -1,4 +1,5 @@
-// Newsletter-Anmeldung: Kasten im Footer auf jeder Seite, Popup nur auf der Startseite.
+// Newsletter-Anmeldung: kleiner Knopf im Footer auf jeder Seite, auf der Startseite zusätzlich ein kleiner Knopf unten links.
+// Nichts öffnet sich von selbst, das Formular erscheint erst nach einem Klick.
 // Es wird nichts im Browser gespeichert (kein Cookie, kein localStorage).
 (function () {
   var ACCESS_KEY = "0f814486-0a5f-4b53-814b-34aa48d78063"; // öffentlicher Web3Forms-Key, für den Browser gedacht
@@ -58,29 +59,31 @@
     });
   }
 
-  // 1. Kasten im Footer, immer sichtbar
+  // 1. Knopf im Footer, das Formular klappt erst beim Anklicken auf
   var wrap = document.querySelector('footer .wrap');
   if (wrap) {
-    var box = document.createElement('section');
+    var box = document.createElement('details');
     box.className = 'nl-box';
     box.id = 'newsletter';
-    box.setAttribute('aria-labelledby', 'nl-titel-footer');
-    box.innerHTML = '<h2 id="nl-titel-footer">Newsletter, kostenlos und wöchentlich</h2>' + text() + formular('nl-footer');
+    box.innerHTML = '<summary>Newsletter bestellen</summary><div class="nl-innen">' + text() + formular('nl-footer') + '</div>';
     wrap.insertBefore(box, wrap.firstChild);
     verdrahten(box.querySelector('form'));
+    // Ein angeklickter Link auf #newsletter öffnet das Formular
+    var springen = function () { if (location.hash === '#newsletter' && document.getElementById('newsletter') === box) { box.open = true; box.scrollIntoView(); } };
+    addEventListener('hashchange', springen); springen();
   }
 
   // 1b. Mailfeld mitten auf der Startseite (Abschnitt "Der Newsletter")
   var inl = document.getElementById('nl-inline');
   if (inl) { inl.innerHTML = formular('nl-inline'); verdrahten(inl.querySelector('form')); }
 
-  // 2. Popup nur auf der Startseite, ein Mal pro Seitenaufruf
+  // 2. Kleiner Knopf auf der Startseite, öffnet das Fenster nur auf Klick
   var p = location.pathname;
   var start = p === '/' || /\/index\.html$/.test(p) || /\/$/.test(p);
   if (!start) return;
 
   var pill = document.createElement('button');
-  pill.type = 'button'; pill.className = 'nl-pill'; pill.hidden = true;
+  pill.type = 'button'; pill.className = 'nl-pill';
   pill.textContent = 'Newsletter';
   pill.setAttribute('aria-label', 'Newsletter anmelden');
   document.body.appendChild(pill);
@@ -94,9 +97,8 @@
   verdrahten(dlg.querySelector('form'));
 
   function auf() { dlg.hidden = false; pill.hidden = true; dlg.querySelector('input[type=email]').focus({ preventScroll: true }); }
-  function zu() { dlg.hidden = true; pill.hidden = false; }
+  function zu() { dlg.hidden = true; pill.hidden = false; pill.focus({ preventScroll: true }); }
   dlg.querySelector('.nl-close').addEventListener('click', zu);
   pill.addEventListener('click', auf);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !dlg.hidden) zu(); });
-  setTimeout(function () { if (dlg.hidden && pill.hidden) { dlg.hidden = false; } }, 6000);
 })();
